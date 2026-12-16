@@ -1,0 +1,159 @@
+/// Sales order lines. Written sales count on Order Date; delivered sales count on Delivered Date (inactive relationship). Amounts are ex GST.
+table Sales
+	lineageTag: d6616a42-2f0b-57ed-9e67-8740d7d3bfd2
+
+	column 'Sales Line Key'
+		dataType: int64
+		isHidden
+		lineageTag: 06e582f1-7393-5076-a8a3-9a100c1e85dd
+		summarizeBy: none
+		sourceColumn: SalesLineKey
+
+	column 'Order Number'
+		dataType: string
+		lineageTag: beba1f03-1203-56fe-98ec-71db8078caa3
+		summarizeBy: none
+		sourceColumn: OrderNumber
+
+	column 'Order Line'
+		dataType: int64
+		lineageTag: 1a4562b7-34d7-5692-8d2e-77c818a530a9
+		summarizeBy: none
+		sourceColumn: OrderLine
+
+	column 'Order Date'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 56d8110b-cb55-5bcc-afb6-c36fc5d1c9ae
+		summarizeBy: none
+		sourceColumn: OrderDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Hour Key'
+		dataType: int64
+		isHidden
+		lineageTag: 971c661c-d222-5cbb-a4de-b349d6d9736c
+		summarizeBy: none
+		sourceColumn: HourKey
+
+	column 'Delivered Date'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: b40c667a-3352-5e9b-851f-6f9d9c7c7d64
+		summarizeBy: none
+		sourceColumn: DeliveredDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Store Key'
+		dataType: int64
+		isHidden
+		lineageTag: 9087eab9-8eff-5009-bd92-c6320f6d75e3
+		summarizeBy: none
+		sourceColumn: StoreKey
+
+	column 'Product Key'
+		dataType: int64
+		isHidden
+		lineageTag: a20adc07-ae2c-5c77-a384-80274a258f90
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+	column 'Channel Key'
+		dataType: int64
+		isHidden
+		lineageTag: 4fff89b8-3205-5e03-83f3-36f2932c0712
+		summarizeBy: none
+		sourceColumn: ChannelKey
+
+	column 'Customer Name'
+		dataType: string
+		lineageTag: 8fe835de-944d-517f-bb6b-479df8ae52d5
+		summarizeBy: none
+		sourceColumn: CustomerName
+
+	column 'Sales Person Name'
+		dataType: string
+		lineageTag: ace3f5bb-2223-5426-9e27-f1ee6e7b847d
+		summarizeBy: none
+		sourceColumn: SalesPersonName
+
+	column 'Discount Reason Key'
+		dataType: int64
+		isHidden
+		lineageTag: 7bbeba37-3354-5b4b-95ef-8cc61476e684
+		summarizeBy: none
+		sourceColumn: DiscountReasonKey
+
+	column 'Line Notes'
+		dataType: string
+		lineageTag: ed44cde5-763c-5f78-b5f4-722324557c01
+		summarizeBy: none
+		sourceColumn: LineNotes
+
+	column Qty
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: d0aecec4-b225-5d60-817b-ff893ed67cba
+		summarizeBy: none
+		sourceColumn: Qty
+
+	column 'Retail Price'
+		dataType: decimal
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		isHidden
+		lineageTag: 3b23bd33-b296-5d1d-b8ec-e5a73721d440
+		summarizeBy: none
+		sourceColumn: RetailPrice
+
+	column 'Discount Amount'
+		dataType: decimal
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		lineageTag: b37f660b-e892-5590-a480-f260f542bbbc
+		summarizeBy: none
+		sourceColumn: DiscountAmount
+
+	column 'Line Amount'
+		dataType: decimal
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		lineageTag: 9f04696b-6c13-5560-8759-e1088219ea4d
+		summarizeBy: none
+		sourceColumn: LineAmount
+
+	column COGS
+		dataType: decimal
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		isHidden
+		lineageTag: 39d6ed81-dfd4-59b0-a8a6-dd21dbba9b75
+		summarizeBy: none
+		sourceColumn: COGS
+
+	column 'Purchase Price'
+		dataType: decimal
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		isHidden
+		lineageTag: 1ffef0ab-e9c6-56ef-a149-9c1e23e31c20
+		summarizeBy: none
+		sourceColumn: PurchasePrice
+
+	column 'Delivery Cost'
+		dataType: decimal
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		isHidden
+		lineageTag: cd337300-0c5a-5caf-84ef-8c20d702afd0
+		summarizeBy: none
+		sourceColumn: DeliveryCost
+
+	partition Sales = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "Sales.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"SalesLineKey", Int64.Type}, {"OrderNumber", type text}, {"OrderLine", Int64.Type}, {"OrderDate", type date}, {"HourKey", Int64.Type}, {"DeliveredDate", type date}, {"StoreKey", Int64.Type}, {"ProductKey", Int64.Type}, {"ChannelKey", Int64.Type}, {"CustomerName", type text}, {"SalesPersonName", type text}, {"DiscountReasonKey", Int64.Type}, {"LineNotes", type text}, {"Qty", Int64.Type}, {"RetailPrice", Currency.Type}, {"DiscountAmount", Currency.Type}, {"LineAmount", Currency.Type}, {"COGS", Currency.Type}, {"PurchasePrice", Currency.Type}, {"DeliveryCost", Currency.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

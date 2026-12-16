@@ -1,0 +1,24 @@
+{
+  "name": "Northwind Living",
+  "dataColors": [
+    "#112D4E",
+    "#009688",
+    "#F2A541",
+    "#3F72AF",
+    "#E4572E",
+    "#76B041",
+    "#8E7DBE",
+    "#5DA9E9",
+    "#C9CBA3",
+    "#6C757D"
+  ],
+  "foreground": "#252423",
+  "background": "#FFFFFF",
+  "tableAccent": "#009688",
+  "good": "#2E7D32",
+  "neutral": "#F2A541",
+  "bad": "#C62828",
+  "maximum": "#009688",
+  "center": "#F2A541",
+  "minimum": "#E4572E"
+}

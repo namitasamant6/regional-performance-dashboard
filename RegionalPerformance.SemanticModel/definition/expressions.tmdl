@@ -1,0 +1,6 @@
+/// Folder that holds the sample CSV files (the repo's data folder).
+/// Change this in Power BI Desktop: Transform data > Edit parameters.
+expression DataFolder = "C:\Claude\Regional-Performance-Dashboard\data\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 0b6f2c1e-93a4-4d7b-8f52-6c1d0e9a7b31
+
+	annotation PBI_ResultType = Text

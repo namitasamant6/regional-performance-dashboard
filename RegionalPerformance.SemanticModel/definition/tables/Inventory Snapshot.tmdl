@@ -1,0 +1,94 @@
+/// Weekly (Sunday) store stock snapshot, last 26 weeks. Semi-additive: measures use the latest snapshot in the selected period.
+table 'Inventory Snapshot'
+	lineageTag: 0af4239b-401c-509a-b00e-a93b89d35c77
+
+	column 'Snapshot Date'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		isHidden
+		lineageTag: 1eb3c18c-9798-5005-8840-be8621364220
+		summarizeBy: none
+		sourceColumn: SnapshotDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Store Key'
+		dataType: int64
+		isHidden
+		lineageTag: 1072d7ef-2860-5419-8261-2df5654f0692
+		summarizeBy: none
+		sourceColumn: StoreKey
+
+	column 'Product Key'
+		dataType: int64
+		isHidden
+		lineageTag: 75bf7258-f285-5125-8a42-bbbc71fd7e80
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+	column 'ABC Value'
+		dataType: string
+		lineageTag: ec147c00-ca51-59a5-a470-4b9346d8424f
+		summarizeBy: none
+		sourceColumn: ABCValue
+
+	column 'Product Status'
+		dataType: string
+		lineageTag: ff16d2ee-f735-56dc-823c-7e6090a41fb4
+		summarizeBy: none
+		sourceColumn: ProductStatus
+
+	column 'Stock On Hand Qty'
+		dataType: int64
+		isHidden
+		lineageTag: 131c2be5-98e2-5ad7-808d-a9b57fc13956
+		summarizeBy: none
+		sourceColumn: StockOnHandQty
+
+	column 'Available Qty'
+		dataType: int64
+		isHidden
+		lineageTag: 811c8b55-e5ff-5cb9-8573-ac597c252a52
+		summarizeBy: none
+		sourceColumn: AvailableQty
+
+	column 'Damaged Qty'
+		dataType: int64
+		isHidden
+		lineageTag: fbb11d11-5314-5825-8f1a-dedda13b8e7c
+		summarizeBy: none
+		sourceColumn: DamagedQty
+
+	column 'Display Qty'
+		dataType: int64
+		isHidden
+		lineageTag: 975023b6-27ee-58a4-ac13-8d6afd7bee72
+		summarizeBy: none
+		sourceColumn: DisplayQty
+
+	column 'Sold Qty'
+		dataType: int64
+		isHidden
+		lineageTag: 193f55bf-4a05-57d0-bcad-f1b1f2f75f27
+		summarizeBy: none
+		sourceColumn: SoldQty
+
+	column 'Landed Unit Cost'
+		dataType: decimal
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		isHidden
+		lineageTag: e619b3e9-3cf5-5319-aa2a-6233a5757b4f
+		summarizeBy: none
+		sourceColumn: LandedUnitCost
+
+	partition 'Inventory Snapshot' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "InventorySnapshot.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"SnapshotDate", type date}, {"StoreKey", Int64.Type}, {"ProductKey", Int64.Type}, {"ABCValue", type text}, {"ProductStatus", type text}, {"StockOnHandQty", Int64.Type}, {"AvailableQty", Int64.Type}, {"DamagedQty", Int64.Type}, {"DisplayQty", Int64.Type}, {"SoldQty", Int64.Type}, {"LandedUnitCost", Currency.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

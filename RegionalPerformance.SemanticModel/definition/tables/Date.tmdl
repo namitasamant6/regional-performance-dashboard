@@ -1,0 +1,144 @@
+/// Retail fiscal calendar (weeks Mon-Sun, fiscal year starts the Monday on or before 1 July). Relative columns are measured from the as-at date 15 Dec 2026.
+table Date
+	lineageTag: 4a82a5e7-4c3b-5176-ac0c-a7162a6b2cbe
+	dataCategory: Time
+
+	column 'Date Key'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		isKey
+		lineageTag: 49841202-1e88-54ff-b89b-3192aa6c00ce
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Fiscal Year Caption'
+		dataType: string
+		lineageTag: 680d3038-362f-545f-a99c-35cd6b4e1c6f
+		summarizeBy: none
+		sourceColumn: FiscalYearCaption
+
+	column 'Fiscal Year Number'
+		dataType: int64
+		isHidden
+		lineageTag: 04005577-3cf7-55e5-916e-e8f0fc0866b2
+		summarizeBy: none
+		sourceColumn: FiscalYearNumber
+
+	column 'Fiscal Month Caption'
+		dataType: string
+		lineageTag: 26a717fe-0505-52d3-b810-9b8e484505cf
+		summarizeBy: none
+		sourceColumn: FiscalMonthCaption
+		sortByColumn: 'Fiscal Month Key'
+
+	column 'Fiscal Month Key'
+		dataType: int64
+		isHidden
+		lineageTag: d6b6c388-a827-5f01-a252-fe5178a56bfc
+		summarizeBy: none
+		sourceColumn: FiscalMonthKey
+
+	column 'Fiscal Week of Year'
+		dataType: int64
+		lineageTag: 985a417d-537d-5689-9d4e-dbcc641d6d71
+		summarizeBy: none
+		sourceColumn: FiscalWeekOfYear
+
+	column 'Fiscal Week of Year Caption'
+		dataType: string
+		lineageTag: b3437b91-1059-5f84-a55f-cae8b88a2ed1
+		summarizeBy: none
+		sourceColumn: FiscalWeekOfYearCaption
+		sortByColumn: 'Fiscal Week of Year'
+
+	column 'Fiscal Week Caption'
+		dataType: string
+		lineageTag: e637e522-8062-5185-aa40-8526d8dfe22e
+		summarizeBy: none
+		sourceColumn: FiscalWeekCaption
+		sortByColumn: 'Fiscal Week Key'
+
+	column 'Fiscal Week Key'
+		dataType: int64
+		isHidden
+		lineageTag: 8dc8b14e-0d2f-5f86-945a-0873e4fe28a0
+		summarizeBy: none
+		sourceColumn: FiscalWeekKey
+
+	column 'Fiscal Day Caption'
+		dataType: string
+		lineageTag: d061446c-2e6c-52b9-83e1-14bb386ccfed
+		summarizeBy: none
+		sourceColumn: FiscalDayCaption
+		sortByColumn: 'Date Key'
+
+	column 'Day of Week'
+		dataType: string
+		lineageTag: 22a771a6-d977-5b83-9b48-2ac3af05b85d
+		summarizeBy: none
+		sourceColumn: DayOfWeek
+		sortByColumn: 'Day of Week Number'
+
+	column 'Day of Week Number'
+		dataType: int64
+		isHidden
+		lineageTag: bdd89bd8-aa7c-50ec-ac5e-5c288a40d429
+		summarizeBy: none
+		sourceColumn: DayOfWeekNumber
+
+	column 'Relative Date'
+		dataType: int64
+		lineageTag: 2e5544e9-9d6f-57b7-8cd6-eb5aa13a4802
+		summarizeBy: none
+		sourceColumn: RelativeDate
+
+	column 'Relative Fiscal Year'
+		dataType: int64
+		lineageTag: 499a0837-4989-5da7-bf07-785c2c72e385
+		summarizeBy: none
+		sourceColumn: RelativeFiscalYear
+
+	column 'Relative Fiscal Month'
+		dataType: int64
+		lineageTag: 2dacaae1-ae6e-555a-9ca3-aa43cdec7069
+		summarizeBy: none
+		sourceColumn: RelativeFiscalMonth
+
+	column 'Relative Fiscal Week'
+		dataType: int64
+		lineageTag: 8a79980c-e791-52fb-8947-ab8ff5204ecf
+		summarizeBy: none
+		sourceColumn: RelativeFiscalWeek
+
+	hierarchy 'Fiscal Year Hierarchy'
+		lineageTag: b29d342d-986e-5bea-9db3-f51438400259
+
+		level 'Fiscal Year Caption'
+			lineageTag: cbf6e928-9214-52aa-8503-d606fd5fbd87
+			column: 'Fiscal Year Caption'
+
+		level 'Fiscal Month Caption'
+			lineageTag: 463c9925-19d9-5dbe-a9cc-79e466f014f8
+			column: 'Fiscal Month Caption'
+
+		level 'Fiscal Week Caption'
+			lineageTag: 2a09c4f5-1136-5bc1-93f7-881e7a3acce0
+			column: 'Fiscal Week Caption'
+
+		level 'Date Key'
+			lineageTag: 7a2ccb36-4129-58ec-9b36-a9e38037efd7
+			column: 'Date Key'
+
+	partition Date = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "Date.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"DateKey", type date}, {"FiscalYearCaption", type text}, {"FiscalYearNumber", Int64.Type}, {"FiscalMonthCaption", type text}, {"FiscalMonthKey", Int64.Type}, {"FiscalWeekOfYear", Int64.Type}, {"FiscalWeekOfYearCaption", type text}, {"FiscalWeekCaption", type text}, {"FiscalWeekKey", Int64.Type}, {"FiscalDayCaption", type text}, {"DayOfWeek", type text}, {"DayOfWeekNumber", Int64.Type}, {"RelativeDate", Int64.Type}, {"RelativeFiscalYear", Int64.Type}, {"RelativeFiscalMonth", Int64.Type}, {"RelativeFiscalWeek", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

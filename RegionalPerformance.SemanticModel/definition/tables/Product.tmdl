@@ -1,0 +1,101 @@
+/// One row per product (fictional).
+table Product
+	lineageTag: d051e8b2-68b4-5a6f-a5db-79603ab96b41
+
+	column 'Product Key'
+		dataType: int64
+		isHidden
+		lineageTag: 327cfdb2-b327-58df-9ed5-cbb2869df1a8
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+	column 'Product Code'
+		dataType: string
+		lineageTag: ac8d6a4a-1817-5d8e-957d-77ed4402e2f8
+		summarizeBy: none
+		sourceColumn: ProductCode
+
+	column 'Product Name'
+		dataType: string
+		lineageTag: 7caeaf45-ddfe-559f-825d-9b75d2f250e1
+		summarizeBy: none
+		sourceColumn: ProductName
+
+	column Category
+		dataType: string
+		lineageTag: 9cf255dd-f1cf-5ed1-9c38-4585d6bddec4
+		summarizeBy: none
+		sourceColumn: Category
+
+	column 'Sub Category'
+		dataType: string
+		lineageTag: 88e56e42-4eb0-5ab9-adcb-b5a78b365805
+		summarizeBy: none
+		sourceColumn: SubCategory
+
+	column 'Sub Category Code'
+		dataType: string
+		lineageTag: ea7a979e-7f2f-5e35-9432-d209c73ada41
+		summarizeBy: none
+		sourceColumn: SubCategoryCode
+
+	column Material
+		dataType: string
+		lineageTag: 811f3780-7b35-5037-8236-263929888896
+		summarizeBy: none
+		sourceColumn: Material
+
+	column Colour
+		dataType: string
+		lineageTag: 954e7d2d-ef98-59d3-9466-5d1cc6c3c8b2
+		summarizeBy: none
+		sourceColumn: Colour
+
+	column 'Product Status'
+		dataType: string
+		lineageTag: 43d8a7cd-f8ed-583d-a7eb-9ca458f5b951
+		summarizeBy: none
+		sourceColumn: ProductStatus
+
+	column 'Retail Price'
+		dataType: decimal
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: 4f061f80-3298-54ca-85c5-72e6d0e8673d
+		summarizeBy: none
+		sourceColumn: RetailPrice
+
+	column 'Supplier Code'
+		dataType: string
+		lineageTag: 4e1527f6-35e5-534f-b28e-3c5bd2e133ba
+		summarizeBy: none
+		sourceColumn: SupplierCode
+
+	column 'Supplier Name'
+		dataType: string
+		lineageTag: 27604e93-711c-57fe-b56a-6adb27e6ce9d
+		summarizeBy: none
+		sourceColumn: SupplierName
+
+	column 'Supplier Product Code'
+		dataType: string
+		lineageTag: 73e31c8b-4056-5e2b-b7e0-c50e9fb9726b
+		summarizeBy: none
+		sourceColumn: SupplierProductCode
+
+	column 'Is Drop Ship Item'
+		dataType: string
+		lineageTag: 0f62e368-8ff6-5dc5-abe4-5ac92198b721
+		summarizeBy: none
+		sourceColumn: IsDropShipItem
+
+	partition Product = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "Product.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"ProductKey", Int64.Type}, {"ProductCode", type text}, {"ProductName", type text}, {"Category", type text}, {"SubCategory", type text}, {"SubCategoryCode", type text}, {"Material", type text}, {"Colour", type text}, {"ProductStatus", type text}, {"RetailPrice", Currency.Type}, {"SupplierCode", type text}, {"SupplierName", type text}, {"SupplierProductCode", type text}, {"IsDropShipItem", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

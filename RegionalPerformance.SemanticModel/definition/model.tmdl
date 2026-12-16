@@ -1,0 +1,24 @@
+model Model
+	culture: en-AU
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-AU
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+	annotation __PBI_TimeIntelligenceEnabled = 0
+
+	annotation PBI_QueryOrder = ["DataFolder","Date","Hour","Store","Product","Channel","Discount Reason","Sales","Traffic","Budget","Inventory Snapshot"]
+
+ref table _Measures
+ref table Sales
+ref table Traffic
+ref table Budget
+ref table 'Inventory Snapshot'
+ref table Date
+ref table Hour
+ref table Store
+ref table Product
+ref table Channel
+ref table 'Discount Reason'

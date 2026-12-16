@@ -1,0 +1,29 @@
+/// Hour of day the order was written.
+table Hour
+	lineageTag: cfc728ea-635a-5097-b4c1-2ea008a3ad42
+
+	column 'Hour Key'
+		dataType: int64
+		isHidden
+		lineageTag: b651412e-012b-5b30-bc06-c1d6ca99d73c
+		summarizeBy: none
+		sourceColumn: HourKey
+
+	column 'Order Hour'
+		dataType: string
+		lineageTag: c84695fb-0060-5f24-b75b-07f702eeb200
+		summarizeBy: none
+		sourceColumn: OrderHour
+		sortByColumn: 'Hour Key'
+
+	partition Hour = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "Hour.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"HourKey", Int64.Type}, {"OrderHour", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,10 @@
+DiscountReasonKey,DiscountReason
+0,No Discount
+1,Price Match
+2,Manager Discretion
+3,Bundle Deal
+4,Staff Discount
+5,Floor Stock Sale
+6,Minor Damage
+7,Loyalty Offer
+8,SO Markdown

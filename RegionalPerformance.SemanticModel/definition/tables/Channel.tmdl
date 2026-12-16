@@ -1,0 +1,34 @@
+/// Sales channel and dropship flag. Filters both Sales and Budget.
+table Channel
+	lineageTag: b8dd7dd3-2508-5158-a379-51ac1c3ad5cb
+
+	column 'Channel Key'
+		dataType: int64
+		isHidden
+		lineageTag: dc8e2e9f-994c-5ee2-9ebe-2debc27e8b8d
+		summarizeBy: none
+		sourceColumn: ChannelKey
+
+	column 'Channel Name'
+		dataType: string
+		lineageTag: 0316505e-86a1-5ec8-ad00-807fd8301821
+		summarizeBy: none
+		sourceColumn: ChannelName
+
+	column 'Dropship Flag'
+		dataType: string
+		lineageTag: c4ed7b53-9f83-5bc5-a59c-5177f7cd6fcd
+		summarizeBy: none
+		sourceColumn: DropshipFlag
+
+	partition Channel = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "Channel.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"ChannelKey", Int64.Type}, {"ChannelName", type text}, {"DropshipFlag", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

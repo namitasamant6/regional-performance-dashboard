@@ -1,0 +1,33 @@
+StoreKey,StoreName,Region,State,StateLabel,StoreType,StoreTier,SupplyDC,ShowroomSQM,StoreStatus
+1,NW Lakeview,NORTH REGION,QLD,Queensland,Metro,A,DC North,4300,Open
+2,NW Hillcrest,NORTH REGION,NT,Northern Territory,Metro,A,DC North,4500,Open
+3,NW Riverbend,NORTH REGION,QLD,Queensland,Metro,B,DC North,1800,Open
+4,NW Oakridge,NORTH REGION,NT,Northern Territory,Metro,A,DC North,4500,Open
+5,NW Maple Park,NORTH REGION,QLD,Queensland,Regional,A,DC North,1800,Open
+6,NW Cedar Grove,NORTH REGION,NT,Northern Territory,Metro,A,DC North,1700,Open
+7,NW Harbourside,NORTH REGION,QLD,Queensland,Regional,B,DC North,2400,Open
+8,NW Bayview,NORTH EAST REGION,QLD,Queensland,Metro,B,DC North,4500,Open
+9,NW Kingsford Plaza,NORTH EAST REGION,NSW,New South Wales,Regional,A,DC North,4000,Open
+10,NW Summit Hill,NORTH EAST REGION,QLD,Queensland,Regional,B,DC North,1900,Open
+11,NW Willow Creek,NORTH EAST REGION,NSW,New South Wales,Metro,C,DC North,4500,Open
+12,NW Ironbark,NORTH EAST REGION,QLD,Queensland,Regional,A,DC North,2200,Open
+13,NW Silverwater Park,EAST REGION,NSW,New South Wales,Metro,B,DC East,3900,Open
+14,NW Greenfields,EAST REGION,ACT,Australian Capital Territory,Regional,C,DC East,3500,Open
+15,NW Northgate,EAST REGION,NSW,New South Wales,Metro,C,DC East,2000,Open
+16,NW Southpoint,EAST REGION,ACT,Australian Capital Territory,Metro,B,DC East,3900,Open
+17,NW Eastlake,EAST REGION,NSW,New South Wales,Metro,A,DC East,1800,Open
+18,NW Westbrook,EAST REGION,ACT,Australian Capital Territory,Metro,B,DC East,2100,Open
+19,NW Pinewood,EAST REGION,NSW,New South Wales,Metro,B,DC East,2400,Open
+20,NW Coral Bay,SOUTH REGION,VIC,Victoria,Metro,B,DC South,3700,Open
+21,NW Redgum Valley,SOUTH REGION,TAS,Tasmania,Metro,A,DC South,2800,Open
+22,NW Stonebridge,SOUTH REGION,VIC,Victoria,Metro,C,DC South,4000,Open
+23,NW Fairhaven,SOUTH REGION,TAS,Tasmania,Metro,A,DC South,3000,Open
+24,NW Ashwood,SOUTH REGION,VIC,Victoria,Regional,B,DC South,4400,Open
+25,NW Banksia Heights,SOUTH REGION,TAS,Tasmania,Regional,C,DC South,2200,Open
+26,NW Copperleaf,SOUTH REGION,VIC,Victoria,Regional,B,DC South,4500,Open
+27,NW Driftwood,WEST REGION,WA,Western Australia,Regional,B,DC West,2400,Open
+28,NW Elmstead,WEST REGION,SA,South Australia,Regional,A,DC West,1700,Open
+29,NW Foxhill,WEST REGION,WA,Western Australia,Metro,B,DC West,2100,Open
+30,NW Glenmore,WEST REGION,SA,South Australia,Metro,B,DC West,3700,Open
+31,NW Highgate,zClosed Stores,NSW,New South Wales,Metro,C,DC East,1800,Closed
+32,NW Juniper,zClosed Stores,VIC,Victoria,Metro,C,DC South,1800,Closed

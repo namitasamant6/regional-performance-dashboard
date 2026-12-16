@@ -1,0 +1,89 @@
+/// One row per store (fictional). Region groups stores for area reporting; closed stores sit in 'zClosed Stores'.
+table Store
+	lineageTag: dfd95e7f-14f9-5223-9d7d-45260e63131f
+
+	column 'Store Key'
+		dataType: int64
+		isHidden
+		lineageTag: 8341fb65-53a6-5fb4-82e4-41d592929131
+		summarizeBy: none
+		sourceColumn: StoreKey
+
+	column 'Store Name'
+		dataType: string
+		lineageTag: 80506222-bfd7-583d-95c1-0dae2ca5f8ec
+		summarizeBy: none
+		sourceColumn: StoreName
+
+	column Region
+		dataType: string
+		lineageTag: ab11335c-4580-5b22-8aa3-08a6ddb2fb79
+		summarizeBy: none
+		sourceColumn: Region
+
+	column State
+		dataType: string
+		lineageTag: 575b67e9-e4cf-5614-83e4-bc36c40d65ec
+		summarizeBy: none
+		sourceColumn: State
+
+	column 'State Label'
+		dataType: string
+		lineageTag: 42a711e5-7796-51f2-9b90-9373afcee4dd
+		summarizeBy: none
+		sourceColumn: StateLabel
+
+	/// Metro or Regional
+	column 'Store Type'
+		dataType: string
+		lineageTag: c88e9833-5e15-5b7a-8d40-1e8382b284b9
+		summarizeBy: none
+		sourceColumn: StoreType
+
+	column 'Store Tier'
+		dataType: string
+		lineageTag: 712d0dd7-8d2d-5897-97db-9321f76f501f
+		summarizeBy: none
+		sourceColumn: StoreTier
+
+	column 'Supply DC'
+		dataType: string
+		lineageTag: d5613e03-eb56-5169-b3cd-47bbad649eb8
+		summarizeBy: none
+		sourceColumn: SupplyDC
+
+	column 'Showroom SQM'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 1e35f3bf-fc4c-57c4-b656-3677f9b4dff7
+		summarizeBy: none
+		sourceColumn: ShowroomSQM
+
+	column 'Store Status'
+		dataType: string
+		lineageTag: 25dc124d-87f0-57de-aeda-803ea15f91ce
+		summarizeBy: none
+		sourceColumn: StoreStatus
+
+	hierarchy 'Region Store Hierarchy'
+		lineageTag: 88c2b620-6629-556c-b643-a43fe079d467
+
+		level Region
+			lineageTag: 8438880e-1f42-5b13-8ae1-8471a771522e
+			column: Region
+
+		level 'Store Name'
+			lineageTag: 274a5b0e-e00f-5f48-809c-562ece765d06
+			column: 'Store Name'
+
+	partition Store = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "Store.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"StoreKey", Int64.Type}, {"StoreName", type text}, {"Region", type text}, {"State", type text}, {"StateLabel", type text}, {"StoreType", type text}, {"StoreTier", type text}, {"SupplyDC", type text}, {"ShowroomSQM", Int64.Type}, {"StoreStatus", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

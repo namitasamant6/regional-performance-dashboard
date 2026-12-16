@@ -1,0 +1,52 @@
+/// Daily sales budget by store and channel.
+table Budget
+	lineageTag: fe9164c0-b844-5772-8498-cf48ff9b0eb5
+
+	column 'Date Key'
+		dataType: dateTime
+		isHidden
+		lineageTag: 2202d974-0e50-5fa3-887a-c9f7fce99fe5
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Store Key'
+		dataType: int64
+		isHidden
+		lineageTag: 2edf2092-d7c4-5205-87d4-e4d67ea7ccd9
+		summarizeBy: none
+		sourceColumn: StoreKey
+
+	column 'Channel Key'
+		dataType: int64
+		isHidden
+		lineageTag: 47df403f-a700-5da5-9fff-9018636199e2
+		summarizeBy: none
+		sourceColumn: ChannelKey
+
+	column 'Written Sales Budget'
+		dataType: decimal
+		isHidden
+		lineageTag: 1e026c60-ccb6-5c58-85ce-835a7a69416a
+		summarizeBy: none
+		sourceColumn: WrittenSalesBudget
+
+	column 'Delivered Sales Budget'
+		dataType: decimal
+		isHidden
+		lineageTag: a7c0b440-3f53-552f-b0c5-e48649b8c8ea
+		summarizeBy: none
+		sourceColumn: DeliveredSalesBudget
+
+	partition Budget = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "Budget.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"DateKey", type date}, {"StoreKey", Int64.Type}, {"ChannelKey", Int64.Type}, {"WrittenSalesBudget", Currency.Type}, {"DeliveredSalesBudget", Currency.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

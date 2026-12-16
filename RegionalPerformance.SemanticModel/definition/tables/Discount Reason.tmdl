@@ -1,0 +1,28 @@
+/// Reason code recorded when a discount is given.
+table 'Discount Reason'
+	lineageTag: 254286a6-42d6-55bf-a4ba-c43364f4a0ae
+
+	column 'Discount Reason Key'
+		dataType: int64
+		isHidden
+		lineageTag: 195eaa41-944e-547d-a2e1-29fe8964aeeb
+		summarizeBy: none
+		sourceColumn: DiscountReasonKey
+
+	column 'Discount Reason'
+		dataType: string
+		lineageTag: e5d65944-3bbd-55cc-95f2-15b5cd7ca39e
+		summarizeBy: none
+		sourceColumn: DiscountReason
+
+	partition 'Discount Reason' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "DiscountReason.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"DiscountReasonKey", Int64.Type}, {"DiscountReason", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

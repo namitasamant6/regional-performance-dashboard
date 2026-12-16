@@ -1,0 +1,750 @@
+/// Home for all report measures. Business definitions: docs/METRICS_GUIDE.md
+table _Measures
+	lineageTag: 45f7f022-2c15-5477-b3b6-cab3f47b59f2
+
+	/// Sales written (ordered) in the period, after discount, ex GST.
+	measure 'Written Sales' = SUM ( Sales[Line Amount] )
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 1. Written
+		lineageTag: b58e84ad-bcc3-59b7-9093-ebe230a5df9b
+
+	/// Units written.
+	measure 'Written Sales Qty' = SUM ( Sales[Qty] )
+		formatString: #,0
+		displayFolder: 1. Written
+		lineageTag: f6062af5-8fe1-503a-98b3-354acf1f8558
+
+	/// Number of distinct sales orders written.
+	measure 'Written Order Count' = DISTINCTCOUNT ( Sales[Order Number] )
+		formatString: #,0
+		displayFolder: 1. Written
+		lineageTag: 3b1fffe1-8ec8-56e9-b60c-605c914dd389
+
+	/// Written Sales including 10% GST.
+	measure 'Written Sales Inc GST' = [Written Sales] * 1.1
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 1. Written
+		lineageTag: 48c015e5-0d86-5a73-9db1-58693f69f814
+
+	/// Average transaction value: Written Sales per order.
+	measure 'Written ATV' = DIVIDE ( [Written Sales], [Written Order Count] )
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 1. Written
+		lineageTag: 8e25a103-267a-58ea-a45c-9b61df76378a
+
+	/// Average price per unit written.
+	measure 'Written APPU' = DIVIDE ( [Written Sales], [Written Sales Qty] )
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 1. Written
+		lineageTag: d92da051-7b27-5659-a301-55bba0d2876a
+
+	/// Written Sales for the same days last year (364 days earlier, same weekday).
+	measure 'Written Sales (LY)' = CALCULATE ( [Written Sales], REMOVEFILTERS ( 'Date' ), TREATAS ( SELECTCOLUMNS ( VALUES ( 'Date'[Date Key] ), "@d", 'Date'[Date Key] - 364 ), 'Date'[Date Key] ) )
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 1. Written
+		lineageTag: 334f9f53-fb95-5920-923c-248e9ab53a95
+
+	/// Change in Written Sales vs last year.
+	measure 'Written Sales (CY vs LY %)' = DIVIDE ( [Written Sales] - [Written Sales (LY)], [Written Sales (LY)] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 1. Written
+		lineageTag: 84b46e55-2001-5d89-a7bd-a5e9e98c3dc6
+
+	/// Written Sales Qty for the same days last year (364 days earlier, same weekday).
+	measure 'Written Sales Qty (LY)' = CALCULATE ( [Written Sales Qty], REMOVEFILTERS ( 'Date' ), TREATAS ( SELECTCOLUMNS ( VALUES ( 'Date'[Date Key] ), "@d", 'Date'[Date Key] - 364 ), 'Date'[Date Key] ) )
+		formatString: #,0
+		displayFolder: 1. Written
+		lineageTag: 7df07660-2ae6-5af5-aefe-3f53eb1fb561
+
+	/// Change in Written Sales Qty vs last year.
+	measure 'Written Sales Qty (CY vs LY %)' = DIVIDE ( [Written Sales Qty] - [Written Sales Qty (LY)], [Written Sales Qty (LY)] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 1. Written
+		lineageTag: c6ef42c7-da9d-53b9-bcb5-20c1cb3f0109
+
+	/// Written Order Count for the same days last year (364 days earlier, same weekday).
+	measure 'Written Order Count (LY)' = CALCULATE ( [Written Order Count], REMOVEFILTERS ( 'Date' ), TREATAS ( SELECTCOLUMNS ( VALUES ( 'Date'[Date Key] ), "@d", 'Date'[Date Key] - 364 ), 'Date'[Date Key] ) )
+		formatString: #,0
+		displayFolder: 1. Written
+		lineageTag: 187efd6b-15b2-5cfd-ad43-e3e1719ff3b2
+
+	/// Change in Written Order Count vs last year.
+	measure 'Written Order Count (CY vs LY %)' = DIVIDE ( [Written Order Count] - [Written Order Count (LY)], [Written Order Count (LY)] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 1. Written
+		lineageTag: d65487d9-3b60-5e49-8cdc-c6fb8d39f3cb
+
+	/// Written ATV for the same days last year (364 days earlier, same weekday).
+	measure 'Written ATV (LY)' = CALCULATE ( [Written ATV], REMOVEFILTERS ( 'Date' ), TREATAS ( SELECTCOLUMNS ( VALUES ( 'Date'[Date Key] ), "@d", 'Date'[Date Key] - 364 ), 'Date'[Date Key] ) )
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 1. Written
+		lineageTag: 8ecfd671-048d-59d2-bf3c-b421d1cde84d
+
+	/// Change in Written ATV vs last year.
+	measure 'Written ATV (CY vs LY %)' = DIVIDE ( [Written ATV] - [Written ATV (LY)], [Written ATV (LY)] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 1. Written
+		lineageTag: 47459ad8-0518-5ae9-b95d-920e1a1d4acb
+
+	/// Written APPU for the same days last year (364 days earlier, same weekday).
+	measure 'Written APPU (LY)' = CALCULATE ( [Written APPU], REMOVEFILTERS ( 'Date' ), TREATAS ( SELECTCOLUMNS ( VALUES ( 'Date'[Date Key] ), "@d", 'Date'[Date Key] - 364 ), 'Date'[Date Key] ) )
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 1. Written
+		lineageTag: f5becfa3-417e-5214-ac5e-e7b2ac5cbaec
+
+	/// Change in Written APPU vs last year.
+	measure 'Written APPU (CY vs LY %)' = DIVIDE ( [Written APPU] - [Written APPU (LY)], [Written APPU (LY)] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 1. Written
+		lineageTag: 72a6ac6b-83c2-5e3d-becf-d86879bc3b05
+
+	/// Sales delivered to the customer in the period (counted on Delivered Date), ex GST.
+	measure 'Delivered Sales' = CALCULATE ( [Written Sales], USERELATIONSHIP ( Sales[Delivered Date], 'Date'[Date Key] ) )
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 2. Delivered
+		lineageTag: 47076262-55bf-507d-bca8-ae259394933b
+
+	/// Units delivered.
+	measure 'Delivered Sales Qty' = CALCULATE ( [Written Sales Qty], USERELATIONSHIP ( Sales[Delivered Date], 'Date'[Date Key] ) )
+		formatString: #,0
+		displayFolder: 2. Delivered
+		lineageTag: 77dfebcb-6772-5fda-802b-a30389a340b3
+
+	/// Orders with at least one line delivered in the period.
+	measure 'Delivered Order Count' = CALCULATE ( [Written Order Count], USERELATIONSHIP ( Sales[Delivered Date], 'Date'[Date Key] ) )
+		formatString: #,0
+		displayFolder: 2. Delivered
+		lineageTag: d39e23e6-62ce-5763-ae5a-1f9c796d5b4f
+
+	/// Delivered Sales per delivered order.
+	measure 'Delivered ATV' = DIVIDE ( [Delivered Sales], [Delivered Order Count] )
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 2. Delivered
+		lineageTag: 3f385170-0f2a-5934-986b-d491048207c4
+
+	/// Average price per unit delivered.
+	measure 'Delivered APPU' = DIVIDE ( [Delivered Sales], [Delivered Sales Qty] )
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 2. Delivered
+		lineageTag: bb72f481-ee24-561f-b3fc-a33bca427249
+
+	/// Delivered Sales for the same days last year.
+	measure 'Delivered Sales (LY)' = CALCULATE ( [Delivered Sales], REMOVEFILTERS ( 'Date' ), TREATAS ( SELECTCOLUMNS ( VALUES ( 'Date'[Date Key] ), "@d", 'Date'[Date Key] - 364 ), 'Date'[Date Key] ) )
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 2. Delivered
+		lineageTag: 34997ebe-0b89-5374-bcc3-8a3904cf2aeb
+
+	/// Change in Delivered Sales vs last year.
+	measure 'Delivered Sales (CY vs LY %)' = DIVIDE ( [Delivered Sales] - [Delivered Sales (LY)], [Delivered Sales (LY)] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 2. Delivered
+		lineageTag: 3b44a738-dd0a-5e93-b4eb-772809b19618
+
+	/// Delivered Sales Qty for the same days last year.
+	measure 'Delivered Sales Qty (LY)' = CALCULATE ( [Delivered Sales Qty], REMOVEFILTERS ( 'Date' ), TREATAS ( SELECTCOLUMNS ( VALUES ( 'Date'[Date Key] ), "@d", 'Date'[Date Key] - 364 ), 'Date'[Date Key] ) )
+		formatString: #,0
+		displayFolder: 2. Delivered
+		lineageTag: ee1cbee9-f0b3-5970-a222-87a2fb61f303
+
+	/// Change in Delivered Sales Qty vs last year.
+	measure 'Delivered Sales Qty (CY vs LY %)' = DIVIDE ( [Delivered Sales Qty] - [Delivered Sales Qty (LY)], [Delivered Sales Qty (LY)] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 2. Delivered
+		lineageTag: c4ca6b75-74df-5f23-94dd-511462176fd8
+
+	/// Delivered Order Count for the same days last year.
+	measure 'Delivered Order Count (LY)' = CALCULATE ( [Delivered Order Count], REMOVEFILTERS ( 'Date' ), TREATAS ( SELECTCOLUMNS ( VALUES ( 'Date'[Date Key] ), "@d", 'Date'[Date Key] - 364 ), 'Date'[Date Key] ) )
+		formatString: #,0
+		displayFolder: 2. Delivered
+		lineageTag: 3222f391-276f-5fba-971b-5dd4e4cd9af3
+
+	/// Change in Delivered Order Count vs last year.
+	measure 'Delivered Order Count (CY vs LY %)' = DIVIDE ( [Delivered Order Count] - [Delivered Order Count (LY)], [Delivered Order Count (LY)] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 2. Delivered
+		lineageTag: 20ca10d0-c47f-5fe3-b54c-23f8b760f836
+
+	/// Delivered ATV for the same days last year.
+	measure 'Delivered ATV (LY)' = CALCULATE ( [Delivered ATV], REMOVEFILTERS ( 'Date' ), TREATAS ( SELECTCOLUMNS ( VALUES ( 'Date'[Date Key] ), "@d", 'Date'[Date Key] - 364 ), 'Date'[Date Key] ) )
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 2. Delivered
+		lineageTag: 9bea4d2f-ea1b-536a-8916-425ba396d39e
+
+	/// Change in Delivered ATV vs last year.
+	measure 'Delivered ATV (CY vs LY %)' = DIVIDE ( [Delivered ATV] - [Delivered ATV (LY)], [Delivered ATV (LY)] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 2. Delivered
+		lineageTag: a6dd734b-bb03-5a92-9698-78c04116b383
+
+	/// Delivered APPU for the same days last year.
+	measure 'Delivered APPU (LY)' = CALCULATE ( [Delivered APPU], REMOVEFILTERS ( 'Date' ), TREATAS ( SELECTCOLUMNS ( VALUES ( 'Date'[Date Key] ), "@d", 'Date'[Date Key] - 364 ), 'Date'[Date Key] ) )
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 2. Delivered
+		lineageTag: f66910f6-a8cd-5635-9548-d8d44d3121ea
+
+	/// Change in Delivered APPU vs last year.
+	measure 'Delivered APPU (CY vs LY %)' = DIVIDE ( [Delivered APPU] - [Delivered APPU (LY)], [Delivered APPU (LY)] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 2. Delivered
+		lineageTag: 025b8117-657f-5802-9678-db0b06f85090
+
+	/// Customers entering stores (door counter).
+	measure Traffic = SUM ( Traffic[Traffic] )
+		formatString: #,0
+		displayFolder: 3. Traffic & Conversion
+		lineageTag: d4dc25ca-527d-5cb7-85d9-c0385911c2ea
+
+	/// Traffic for the same days last year.
+	measure 'Traffic (LY)' = CALCULATE ( [Traffic], REMOVEFILTERS ( 'Date' ), TREATAS ( SELECTCOLUMNS ( VALUES ( 'Date'[Date Key] ), "@d", 'Date'[Date Key] - 364 ), 'Date'[Date Key] ) )
+		formatString: #,0
+		displayFolder: 3. Traffic & Conversion
+		lineageTag: ddf70884-13fd-50ec-af63-e8bf89105bf4
+
+	/// Change in traffic vs last year.
+	measure 'Traffic (CY vs LY%)' = DIVIDE ( [Traffic] - [Traffic (LY)], [Traffic (LY)] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 3. Traffic & Conversion
+		lineageTag: 8158bf99-931c-5aef-b7b7-8ffbd81f2bfc
+
+	/// Written orders taken in stores (excludes online).
+	measure 'Written Store Orders' = CALCULATE ( [Written Order Count], KEEPFILTERS ( Channel[Channel Name] = "Stores" ) )
+		formatString: #,0
+		isHidden
+		displayFolder: 3. Traffic & Conversion
+		lineageTag: 224edb4c-6e7d-5e18-933b-85da614d9989
+
+	/// Delivered orders from store sales.
+	measure 'Delivered Store Orders' = CALCULATE ( [Delivered Order Count], KEEPFILTERS ( Channel[Channel Name] = "Stores" ) )
+		formatString: #,0
+		isHidden
+		displayFolder: 3. Traffic & Conversion
+		lineageTag: 8f493fac-665a-58e5-8241-99483783b595
+
+	/// Conversion: store orders written per customer through the door.
+	measure 'Written Strike Rate' = DIVIDE ( [Written Store Orders], [Traffic] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 3. Traffic & Conversion
+		lineageTag: aea78156-aadd-5929-b1ce-4a2765fb6c88
+
+	/// Delivered store orders per customer through the door.
+	measure 'Delivered Strike Rate' = DIVIDE ( [Delivered Store Orders], [Traffic] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 3. Traffic & Conversion
+		lineageTag: 4eac56cb-a4ea-595d-84dd-85eafbdcaa45
+
+	/// Written Strike Rate for the same days last year.
+	measure 'Written Strike Rate (LY)' = CALCULATE ( [Written Strike Rate], REMOVEFILTERS ( 'Date' ), TREATAS ( SELECTCOLUMNS ( VALUES ( 'Date'[Date Key] ), "@d", 'Date'[Date Key] - 364 ), 'Date'[Date Key] ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 3. Traffic & Conversion
+		lineageTag: f9d217e9-1048-5bd2-be4c-8621f2624c50
+
+	/// Relative change in Written Strike Rate vs last year.
+	measure 'Written Strike Rate (CY vs LY %)' = DIVIDE ( [Written Strike Rate] - [Written Strike Rate (LY)], [Written Strike Rate (LY)] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 3. Traffic & Conversion
+		lineageTag: e46ae595-bec8-5ddf-8a05-40c1f494d80f
+
+	/// Delivered Strike Rate for the same days last year.
+	measure 'Delivered Strike Rate (LY)' = CALCULATE ( [Delivered Strike Rate], REMOVEFILTERS ( 'Date' ), TREATAS ( SELECTCOLUMNS ( VALUES ( 'Date'[Date Key] ), "@d", 'Date'[Date Key] - 364 ), 'Date'[Date Key] ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 3. Traffic & Conversion
+		lineageTag: 1e36233c-0b21-5199-bb39-2573ed1aa037
+
+	/// Relative change in Delivered Strike Rate vs last year.
+	measure 'Delivered Strike Rate (CY vs LY %)' = DIVIDE ( [Delivered Strike Rate] - [Delivered Strike Rate (LY)], [Delivered Strike Rate (LY)] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 3. Traffic & Conversion
+		lineageTag: 49807a21-ada9-5778-b40b-208d690e0473
+
+	/// Store strike rate, used on the trend page.
+	measure 'Written Strike Rate (Store)' = DIVIDE ( [Written Store Orders], [Traffic] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 3. Traffic & Conversion
+		lineageTag: 957f71c1-eceb-51f3-a11e-f4d8c5397ee2
+
+	/// Store strike rate last year.
+	measure 'Written Store Strike Rate (LY)' = CALCULATE ( [Written Strike Rate (Store)], REMOVEFILTERS ( 'Date' ), TREATAS ( SELECTCOLUMNS ( VALUES ( 'Date'[Date Key] ), "@d", 'Date'[Date Key] - 364 ), 'Date'[Date Key] ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 3. Traffic & Conversion
+		lineageTag: cd260ae3-3d72-5101-ae10-7693f4d8e977
+
+	/// Percentage-point movement in store strike rate vs last year.
+	measure 'Written Store Strike Rate YoY Movement' = [Written Strike Rate (Store)] - [Written Store Strike Rate (LY)]
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 3. Traffic & Conversion
+		lineageTag: 21ceb4d8-22df-54e1-866f-65323b7754d9
+
+	/// Budgeted written sales. Budget is set by store and channel, so product filters do not apply to it.
+	measure 'Written Sales Budget' = SUM ( Budget[Written Sales Budget] )
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 4. Budget
+		lineageTag: 1b1cc1e3-d983-598f-a355-22de9c608f83
+
+	/// Budgeted delivered sales.
+	measure 'Delivered Sales Budget' = SUM ( Budget[Delivered Sales Budget] )
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 4. Budget
+		lineageTag: e40653e3-d5a6-5ba9-8901-f4c3c75257a1
+
+	/// Written Sales variance to budget.
+	measure 'Written Sales % (ActVsBud)' = DIVIDE ( [Written Sales] - [Written Sales Budget], [Written Sales Budget] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 4. Budget
+		lineageTag: 422f4bd1-9467-55f2-b8a9-7dcef4bd02d6
+
+	/// Delivered Sales variance to budget.
+	measure 'Delivered Sales % (ActVsBud)' = DIVIDE ( [Delivered Sales] - [Delivered Sales Budget], [Delivered Sales Budget] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 4. Budget
+		lineageTag: f40bcbeb-4f18-5ecc-a2f6-393fdfdbf5f7
+
+	/// Retail cost of goods written.
+	measure 'Written COGS' = SUM ( Sales[COGS] )
+		formatString: \$#,0;-\$#,0;\$#,0
+		isHidden
+		displayFolder: 5. Margin
+		lineageTag: 01b74a4c-39a6-5ad9-bf25-0fee0c53aab2
+
+	/// Retail gross profit on written sales.
+	measure 'Written GP' = [Written Sales] - [Written COGS]
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 5. Margin
+		lineageTag: 1e1fd830-3c5c-5342-8d32-b3881ad8387a
+
+	/// Retail GP as a % of Written Sales.
+	measure 'Written GP %' = DIVIDE ( [Written GP], [Written Sales] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 5. Margin
+		lineageTag: e95bdceb-ab1a-52be-ad58-cb3a8bc9aa59
+
+	/// Retail gross profit on delivered sales.
+	measure 'Delivered GP' = CALCULATE ( [Written GP], USERELATIONSHIP ( Sales[Delivered Date], 'Date'[Date Key] ) )
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 5. Margin
+		lineageTag: f78cf84d-4484-572c-b93d-c2e0e92f866a
+
+	/// Retail GP as a % of Delivered Sales.
+	measure 'Delivered GP %' = DIVIDE ( [Delivered GP], [Delivered Sales] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 5. Margin
+		lineageTag: 66a1ba95-4dd0-5aa4-8072-9743f39bfaba
+
+	/// Written GP for the same days last year.
+	measure 'Written GP (LY)' = CALCULATE ( [Written GP], REMOVEFILTERS ( 'Date' ), TREATAS ( SELECTCOLUMNS ( VALUES ( 'Date'[Date Key] ), "@d", 'Date'[Date Key] - 364 ), 'Date'[Date Key] ) )
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 5. Margin
+		lineageTag: 1f84ba58-c0aa-54cf-a0ac-da623ab62173
+
+	/// Change in Written GP vs last year.
+	measure 'Written GP (CY vs LY %)' = DIVIDE ( [Written GP] - [Written GP (LY)], [Written GP (LY)] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 5. Margin
+		lineageTag: 6f929f70-cc8f-58b0-b7af-efba3c63b16c
+
+	/// Written GP % for the same days last year.
+	measure 'Written GP % (LY)' = CALCULATE ( [Written GP %], REMOVEFILTERS ( 'Date' ), TREATAS ( SELECTCOLUMNS ( VALUES ( 'Date'[Date Key] ), "@d", 'Date'[Date Key] - 364 ), 'Date'[Date Key] ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 5. Margin
+		lineageTag: 94ddd655-b26f-5ff9-a493-9b6485df1fc7
+
+	/// Change in Written GP % vs last year.
+	measure 'Written GP % (CY vs LY %)' = DIVIDE ( [Written GP %] - [Written GP % (LY)], [Written GP % (LY)] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 5. Margin
+		lineageTag: 04a8315e-4434-5b56-bceb-7ac0b952e042
+
+	/// Delivered GP for the same days last year.
+	measure 'Delivered GP (LY)' = CALCULATE ( [Delivered GP], REMOVEFILTERS ( 'Date' ), TREATAS ( SELECTCOLUMNS ( VALUES ( 'Date'[Date Key] ), "@d", 'Date'[Date Key] - 364 ), 'Date'[Date Key] ) )
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 5. Margin
+		lineageTag: 4d599774-61cf-580d-b0b2-3c76104e031d
+
+	/// Change in Delivered GP vs last year.
+	measure 'Delivered GP (CY vs LY %)' = DIVIDE ( [Delivered GP] - [Delivered GP (LY)], [Delivered GP (LY)] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 5. Margin
+		lineageTag: d4ba990c-a319-510c-87d6-b6e16aa9b1c8
+
+	/// Delivered GP % for the same days last year.
+	measure 'Delivered GP % (LY)' = CALCULATE ( [Delivered GP %], REMOVEFILTERS ( 'Date' ), TREATAS ( SELECTCOLUMNS ( VALUES ( 'Date'[Date Key] ), "@d", 'Date'[Date Key] - 364 ), 'Date'[Date Key] ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 5. Margin
+		lineageTag: 56c7172b-e11b-5f55-b4d2-4d4a8cde9e71
+
+	/// Change in Delivered GP % vs last year.
+	measure 'Delivered GP % (CY vs LY %)' = DIVIDE ( [Delivered GP %] - [Delivered GP % (LY)], [Delivered GP % (LY)] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 5. Margin
+		lineageTag: 05c1a7e9-64c2-5ab4-9ea2-78d1de54987f
+
+	/// Landed purchase cost of the goods.
+	measure 'Purchase Price' = SUM ( Sales[Purchase Price] )
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 5. Margin
+		lineageTag: 129140f2-9c3d-5f32-b5d9-02067c8bda68
+
+	/// Cost of delivering the goods to the customer.
+	measure 'Delivery Cost' = SUM ( Sales[Delivery Cost] )
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 5. Margin
+		lineageTag: 50e7311f-fd36-500b-9fb3-a326b3ed6c43
+
+	/// Fully loaded cost: purchase price plus delivery cost.
+	measure 'Written Net COGS' = [Purchase Price] + [Delivery Cost]
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 5. Margin
+		lineageTag: ecf44a23-56b7-57b6-a96b-8ed15e709db3
+
+	/// Net GP after purchase and delivery costs (product reporting view).
+	measure 'Written Net GP' = [Written Sales] - [Written Net COGS]
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 5. Margin
+		lineageTag: 3b559625-aa2c-56de-aca9-be1d364352a3
+
+	/// Net GP as a % of Written Sales.
+	measure 'Written Net GP %' = DIVIDE ( [Written Net GP], [Written Sales] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 5. Margin
+		lineageTag: d2b8e483-2ad7-556b-8413-e51351c49e07
+
+	/// Net GP on delivered sales.
+	measure 'Delivered Net GP' = CALCULATE ( [Written Net GP], USERELATIONSHIP ( Sales[Delivered Date], 'Date'[Date Key] ) )
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 5. Margin
+		lineageTag: dd0ec5f5-d3a8-5493-944b-a0d1492b20d6
+
+	/// Net GP % on delivered sales.
+	measure 'Delivered Net GP %' = DIVIDE ( [Delivered Net GP], [Delivered Sales] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 5. Margin
+		lineageTag: 81baae8e-1b99-5043-8183-3a18bb2f184f
+
+	/// Delivered Net GP % last year.
+	measure 'Delivered Net GP % (LY)' = CALCULATE ( [Delivered Net GP %], REMOVEFILTERS ( 'Date' ), TREATAS ( SELECTCOLUMNS ( VALUES ( 'Date'[Date Key] ), "@d", 'Date'[Date Key] - 364 ), 'Date'[Date Key] ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 5. Margin
+		lineageTag: b8afe1db-b9b9-5f4b-9ab8-bc5a8223438c
+
+	/// Change in Delivered Net GP % vs last year.
+	measure 'Delivered Net GP % (CY vs LY %)' = DIVIDE ( [Delivered Net GP %] - [Delivered Net GP % (LY)], [Delivered Net GP % (LY)] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 5. Margin
+		lineageTag: 68590497-28a4-59d7-ab53-e7fe2467fcb9
+
+	/// Showroom floor space of stores that traded in the period.
+	measure 'Total Showroom SQM' = SUMX ( FILTER ( VALUES ( Store[Store Key] ), [Traffic] > 0 ), CALCULATE ( MAX ( Store[Showroom SQM] ) ) )
+		formatString: #,0
+		displayFolder: 5. Margin
+		lineageTag: f5088612-017c-58c3-a625-d05a27bd6bda
+
+	/// Written Sales per square metre of showroom.
+	measure 'Written Sales per SQM' = DIVIDE ( [Written Sales], [Total Showroom SQM] )
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		displayFolder: 5. Margin
+		lineageTag: 36c87c23-b800-5501-9580-4b11fda4df66
+
+	/// Delivered Sales per square metre of showroom.
+	measure 'Delivered Sales per SQM' = DIVIDE ( [Delivered Sales], [Total Showroom SQM] )
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		displayFolder: 5. Margin
+		lineageTag: d768aebb-4642-555c-9340-c450cc7d5f10
+
+	/// Written GP per square metre of showroom.
+	measure 'Written GP per SQM' = DIVIDE ( [Written GP], [Total Showroom SQM] )
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		displayFolder: 5. Margin
+		lineageTag: 3e331492-7075-51ce-a289-6598f1d4b89a
+
+	/// Delivered GP per square metre of showroom.
+	measure 'Delivered GP per SQM' = DIVIDE ( [Delivered GP], [Total Showroom SQM] )
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		displayFolder: 5. Margin
+		lineageTag: 16aba98c-8b18-570c-8172-742c7a3748de
+
+	/// Discount given on written sales, ex GST.
+	measure 'Written Sales Discount $' = SUM ( Sales[Discount Amount] )
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 6. Discount
+		lineageTag: 57b50cc2-390e-5334-970f-86e509ca2bfc
+
+	/// Written Sales before discount.
+	measure 'Gross Written Sales' = [Written Sales] + [Written Sales Discount $]
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 6. Discount
+		lineageTag: b7de07f1-e635-56f2-ab06-ac43ba8f4b75
+
+	/// Discount as a % of sales before discount.
+	measure 'Written Sales Discount %' = DIVIDE ( [Written Sales Discount $], [Gross Written Sales] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 6. Discount
+		lineageTag: 5ea97645-2d85-54a2-8efd-5ed15ff55774
+
+	/// Stock On Hand units at the latest weekly snapshot in the period.
+	measure 'Stock On Hand Qty' =
+			VAR _maxDate = MAX ( 'Date'[Date Key] )
+			VAR _snap = CALCULATE ( MAX ( 'Inventory Snapshot'[Snapshot Date] ), REMOVEFILTERS ( 'Date' ), 'Inventory Snapshot'[Snapshot Date] <= _maxDate )
+			RETURN
+			    IF ( NOT ISBLANK ( _snap ), CALCULATE ( SUM ( 'Inventory Snapshot'[Stock On Hand Qty] ), REMOVEFILTERS ( 'Date' ), 'Inventory Snapshot'[Snapshot Date] = _snap ) )
+		formatString: #,0
+		displayFolder: 7. Inventory
+		lineageTag: a0a1deaf-3348-5b41-879e-96ee47133877
+
+	/// Stock On Hand value at landed cost, latest snapshot in the period.
+	measure 'Stock On Hand Landed' =
+			VAR _maxDate = MAX ( 'Date'[Date Key] )
+			VAR _snap = CALCULATE ( MAX ( 'Inventory Snapshot'[Snapshot Date] ), REMOVEFILTERS ( 'Date' ), 'Inventory Snapshot'[Snapshot Date] <= _maxDate )
+			RETURN
+			    IF ( NOT ISBLANK ( _snap ), CALCULATE ( SUMX ( 'Inventory Snapshot', 'Inventory Snapshot'[Stock On Hand Qty] * 'Inventory Snapshot'[Landed Unit Cost] ), REMOVEFILTERS ( 'Date' ), 'Inventory Snapshot'[Snapshot Date] = _snap ) )
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 7. Inventory
+		lineageTag: a2f1e9eb-f672-5fcd-b659-94ef4681d732
+
+	/// Available Stock units at the latest weekly snapshot in the period.
+	measure 'Available Stock Qty' =
+			VAR _maxDate = MAX ( 'Date'[Date Key] )
+			VAR _snap = CALCULATE ( MAX ( 'Inventory Snapshot'[Snapshot Date] ), REMOVEFILTERS ( 'Date' ), 'Inventory Snapshot'[Snapshot Date] <= _maxDate )
+			RETURN
+			    IF ( NOT ISBLANK ( _snap ), CALCULATE ( SUM ( 'Inventory Snapshot'[Available Qty] ), REMOVEFILTERS ( 'Date' ), 'Inventory Snapshot'[Snapshot Date] = _snap ) )
+		formatString: #,0
+		displayFolder: 7. Inventory
+		lineageTag: 468b7b54-c37d-5401-a497-6bee5f85451b
+
+	/// Available Stock value at landed cost, latest snapshot in the period.
+	measure 'Available Stock Landed' =
+			VAR _maxDate = MAX ( 'Date'[Date Key] )
+			VAR _snap = CALCULATE ( MAX ( 'Inventory Snapshot'[Snapshot Date] ), REMOVEFILTERS ( 'Date' ), 'Inventory Snapshot'[Snapshot Date] <= _maxDate )
+			RETURN
+			    IF ( NOT ISBLANK ( _snap ), CALCULATE ( SUMX ( 'Inventory Snapshot', 'Inventory Snapshot'[Available Qty] * 'Inventory Snapshot'[Landed Unit Cost] ), REMOVEFILTERS ( 'Date' ), 'Inventory Snapshot'[Snapshot Date] = _snap ) )
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 7. Inventory
+		lineageTag: 28f22998-55d9-5635-a59b-875f37f8afde
+
+	/// Damaged Stock units at the latest weekly snapshot in the period.
+	measure 'Damaged Stock Qty' =
+			VAR _maxDate = MAX ( 'Date'[Date Key] )
+			VAR _snap = CALCULATE ( MAX ( 'Inventory Snapshot'[Snapshot Date] ), REMOVEFILTERS ( 'Date' ), 'Inventory Snapshot'[Snapshot Date] <= _maxDate )
+			RETURN
+			    IF ( NOT ISBLANK ( _snap ), CALCULATE ( SUM ( 'Inventory Snapshot'[Damaged Qty] ), REMOVEFILTERS ( 'Date' ), 'Inventory Snapshot'[Snapshot Date] = _snap ) )
+		formatString: #,0
+		displayFolder: 7. Inventory
+		lineageTag: 7c82c0bf-92a5-5761-9419-653f854aa73c
+
+	/// Damaged Stock value at landed cost, latest snapshot in the period.
+	measure 'Damaged Stock Landed' =
+			VAR _maxDate = MAX ( 'Date'[Date Key] )
+			VAR _snap = CALCULATE ( MAX ( 'Inventory Snapshot'[Snapshot Date] ), REMOVEFILTERS ( 'Date' ), 'Inventory Snapshot'[Snapshot Date] <= _maxDate )
+			RETURN
+			    IF ( NOT ISBLANK ( _snap ), CALCULATE ( SUMX ( 'Inventory Snapshot', 'Inventory Snapshot'[Damaged Qty] * 'Inventory Snapshot'[Landed Unit Cost] ), REMOVEFILTERS ( 'Date' ), 'Inventory Snapshot'[Snapshot Date] = _snap ) )
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 7. Inventory
+		lineageTag: db6e914c-7ca3-50e7-984e-a16691e5ca7f
+
+	/// Display Stock units at the latest weekly snapshot in the period.
+	measure 'Display Stock Qty' =
+			VAR _maxDate = MAX ( 'Date'[Date Key] )
+			VAR _snap = CALCULATE ( MAX ( 'Inventory Snapshot'[Snapshot Date] ), REMOVEFILTERS ( 'Date' ), 'Inventory Snapshot'[Snapshot Date] <= _maxDate )
+			RETURN
+			    IF ( NOT ISBLANK ( _snap ), CALCULATE ( SUM ( 'Inventory Snapshot'[Display Qty] ), REMOVEFILTERS ( 'Date' ), 'Inventory Snapshot'[Snapshot Date] = _snap ) )
+		formatString: #,0
+		displayFolder: 7. Inventory
+		lineageTag: ba0b2ecd-50f1-524a-91a5-74299bf1beff
+
+	/// Display Stock value at landed cost, latest snapshot in the period.
+	measure 'Display Stock Landed' =
+			VAR _maxDate = MAX ( 'Date'[Date Key] )
+			VAR _snap = CALCULATE ( MAX ( 'Inventory Snapshot'[Snapshot Date] ), REMOVEFILTERS ( 'Date' ), 'Inventory Snapshot'[Snapshot Date] <= _maxDate )
+			RETURN
+			    IF ( NOT ISBLANK ( _snap ), CALCULATE ( SUMX ( 'Inventory Snapshot', 'Inventory Snapshot'[Display Qty] * 'Inventory Snapshot'[Landed Unit Cost] ), REMOVEFILTERS ( 'Date' ), 'Inventory Snapshot'[Snapshot Date] = _snap ) )
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 7. Inventory
+		lineageTag: 7aeadb1e-58f3-5537-99dd-cc6e9168455e
+
+	/// Sold Stock units at the latest weekly snapshot in the period.
+	measure 'Sold Stock Qty' =
+			VAR _maxDate = MAX ( 'Date'[Date Key] )
+			VAR _snap = CALCULATE ( MAX ( 'Inventory Snapshot'[Snapshot Date] ), REMOVEFILTERS ( 'Date' ), 'Inventory Snapshot'[Snapshot Date] <= _maxDate )
+			RETURN
+			    IF ( NOT ISBLANK ( _snap ), CALCULATE ( SUM ( 'Inventory Snapshot'[Sold Qty] ), REMOVEFILTERS ( 'Date' ), 'Inventory Snapshot'[Snapshot Date] = _snap ) )
+		formatString: #,0
+		displayFolder: 7. Inventory
+		lineageTag: f1d8cc56-e616-576a-88d8-82f23b309c6e
+
+	/// Sold Stock value at landed cost, latest snapshot in the period.
+	measure 'Sold Stock Landed' =
+			VAR _maxDate = MAX ( 'Date'[Date Key] )
+			VAR _snap = CALCULATE ( MAX ( 'Inventory Snapshot'[Snapshot Date] ), REMOVEFILTERS ( 'Date' ), 'Inventory Snapshot'[Snapshot Date] <= _maxDate )
+			RETURN
+			    IF ( NOT ISBLANK ( _snap ), CALCULATE ( SUMX ( 'Inventory Snapshot', 'Inventory Snapshot'[Sold Qty] * 'Inventory Snapshot'[Landed Unit Cost] ), REMOVEFILTERS ( 'Date' ), 'Inventory Snapshot'[Snapshot Date] = _snap ) )
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 7. Inventory
+		lineageTag: c46ed414-eae2-55ac-9cca-4c9b588566fa
+
+	/// In-stock rate: share of ranged A-line products with available stock.
+	measure 'A Line Product %' =
+			VAR _maxDate = MAX ( 'Date'[Date Key] )
+			VAR _snap = CALCULATE ( MAX ( 'Inventory Snapshot'[Snapshot Date] ), REMOVEFILTERS ( 'Date' ), 'Inventory Snapshot'[Snapshot Date] <= _maxDate )
+			RETURN
+			    IF ( NOT ISBLANK ( _snap ), CALCULATE ( DIVIDE ( COUNTROWS ( FILTER ( 'Inventory Snapshot', 'Inventory Snapshot'[ABC Value] = "A" && 'Inventory Snapshot'[Available Qty] > 0 ) ), COUNTROWS ( FILTER ( 'Inventory Snapshot', 'Inventory Snapshot'[ABC Value] = "A" ) ) ), REMOVEFILTERS ( 'Date' ), 'Inventory Snapshot'[Snapshot Date] = _snap ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 7. Inventory
+		lineageTag: 7ed27de5-783b-520a-882c-5b4dee108874
+
+	/// In-stock rate: share of ranged B-line products with available stock.
+	measure 'B Line Product %' =
+			VAR _maxDate = MAX ( 'Date'[Date Key] )
+			VAR _snap = CALCULATE ( MAX ( 'Inventory Snapshot'[Snapshot Date] ), REMOVEFILTERS ( 'Date' ), 'Inventory Snapshot'[Snapshot Date] <= _maxDate )
+			RETURN
+			    IF ( NOT ISBLANK ( _snap ), CALCULATE ( DIVIDE ( COUNTROWS ( FILTER ( 'Inventory Snapshot', 'Inventory Snapshot'[ABC Value] = "B" && 'Inventory Snapshot'[Available Qty] > 0 ) ), COUNTROWS ( FILTER ( 'Inventory Snapshot', 'Inventory Snapshot'[ABC Value] = "B" ) ) ), REMOVEFILTERS ( 'Date' ), 'Inventory Snapshot'[Snapshot Date] = _snap ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 7. Inventory
+		lineageTag: 13e2a0c7-5f85-588b-aed3-b5aaf76f9628
+
+	/// Damaged stock as a % of stock on hand (landed cost).
+	measure 'Damaged Stock %' = DIVIDE ( [Damaged Stock Landed], [Stock On Hand Landed] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 7. Inventory
+		lineageTag: f0b7c9bc-c242-5c4d-b394-4cc5722b5cae
+
+	/// Store-channel written sales (online orders excluded so hours line up with door traffic).
+	measure 'Written Sales Modified' = CALCULATE ( [Written Sales], KEEPFILTERS ( Channel[Channel Name] = "Stores" ) )
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 8. Hourly & Labels
+		lineageTag: fabbec97-bc01-5556-abc4-bba519606625
+
+	/// Store-channel written orders.
+	measure 'Written Order Modified' = [Written Store Orders]
+		formatString: #,0
+		displayFolder: 8. Hourly & Labels
+		lineageTag: 86d48717-766a-56ab-95ad-72251a43a049
+
+	/// Traffic, for the hourly visuals.
+	measure 'Traffic Modified' = [Traffic]
+		formatString: #,0
+		displayFolder: 8. Hourly & Labels
+		lineageTag: db7aa1ae-228b-5a6c-9c1c-9cf1d92a5817
+
+	/// Store conversion for the hourly view.
+	measure 'Strike Rate' = DIVIDE ( [Written Order Modified], [Traffic] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 8. Hourly & Labels
+		lineageTag: 07ab8811-d497-5f22-b892-cc51df231afa
+
+	/// Stores that recorded traffic.
+	measure 'Door Count' = DISTINCTCOUNT ( Traffic[Store Key] )
+		formatString: #,0
+		displayFolder: 8. Hourly & Labels
+		lineageTag: 59497f29-3eab-5821-a2a4-64a2899ef8c4
+
+	/// Store written sales per trading store.
+	measure 'Sales per Door' = DIVIDE ( [Written Sales Modified], [Door Count] )
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 8. Hourly & Labels
+		lineageTag: 8dbcd52b-9f8d-5077-99e7-2bc500e5bc3a
+
+	/// Share of the selection's store sales written in each hour.
+	measure 'Written Sales % GT' = DIVIDE ( [Written Sales Modified], CALCULATE ( [Written Sales Modified], ALLSELECTED ( 'Hour' ) ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 8. Hourly & Labels
+		lineageTag: 6b03211e-4392-50aa-8b0b-239774c8815a
+
+	/// Store written sales as text, for cards.
+	measure 'Written Sales Display' = FORMAT ( [Written Sales Modified], "$#,0" )
+		displayFolder: 8. Hourly & Labels
+		lineageTag: a204193d-a195-572f-b2e4-1b946a8abe7a
+
+	/// Strike rate as text, for cards.
+	measure 'Strike Rate Display' = FORMAT ( [Strike Rate], "0.0%" )
+		displayFolder: 8. Hourly & Labels
+		lineageTag: 9f0e1fc3-1d40-5374-bdd3-83708cfac4ff
+
+	/// Hour with the highest store written sales.
+	measure 'Highest Sales Hour' =
+			VAR _t = FILTER ( ADDCOLUMNS ( VALUES ( 'Hour'[Order Hour] ), "@v", [Written Sales Modified] ), NOT ISBLANK ( [@v] ) )
+			VAR _top = TOPN ( 1, _t, [@v], DESC )
+			RETURN
+			    MAXX ( _top, 'Hour'[Order Hour] )
+		displayFolder: 8. Hourly & Labels
+		lineageTag: a4e4af0d-8ab7-57fb-8925-c0b36f8e07fa
+
+	/// Hour with the most store orders.
+	measure 'Highest Orders Hour' =
+			VAR _t = FILTER ( ADDCOLUMNS ( VALUES ( 'Hour'[Order Hour] ), "@v", [Written Order Modified] ), NOT ISBLANK ( [@v] ) )
+			VAR _top = TOPN ( 1, _t, [@v], DESC )
+			RETURN
+			    MAXX ( _top, 'Hour'[Order Hour] )
+		displayFolder: 8. Hourly & Labels
+		lineageTag: befa03c3-b27e-5040-a98d-49054681376c
+
+	/// Hour with the most traffic.
+	measure 'Highest Traffic Hour' =
+			VAR _t = FILTER ( ADDCOLUMNS ( VALUES ( 'Hour'[Order Hour] ), "@v", [Traffic] ), NOT ISBLANK ( [@v] ) )
+			VAR _top = TOPN ( 1, _t, [@v], DESC )
+			RETURN
+			    MAXX ( _top, 'Hour'[Order Hour] )
+		displayFolder: 8. Hourly & Labels
+		lineageTag: 06503e29-0c86-5059-93b1-110ad6020ada
+
+	/// Hour with the best conversion (hours with at least 30 customers).
+	measure 'Highest Strike Rate Hour' =
+			VAR _t = FILTER ( ADDCOLUMNS ( VALUES ( 'Hour'[Order Hour] ), "@v", [Strike Rate] ), NOT ISBLANK ( [@v] ) && [Traffic] >= 30 )
+			VAR _top = TOPN ( 1, _t, [@v], DESC )
+			RETURN
+			    MAXX ( _top, 'Hour'[Order Hour] )
+		displayFolder: 8. Hourly & Labels
+		lineageTag: ef8f0def-2ed0-52f9-8399-964fd74a7726
+
+	/// Hour with the highest sales per trading store.
+	measure 'Highest Sales per Door Hour' =
+			VAR _t = FILTER ( ADDCOLUMNS ( VALUES ( 'Hour'[Order Hour] ), "@v", [Sales per Door] ), NOT ISBLANK ( [@v] ) )
+			VAR _top = TOPN ( 1, _t, [@v], DESC )
+			RETURN
+			    MAXX ( _top, 'Hour'[Order Hour] )
+		displayFolder: 8. Hourly & Labels
+		lineageTag: 6b07a4bc-c353-517f-a508-eab678d83952
+
+	/// Category with the highest store written sales.
+	measure 'Highest Sales Category' =
+			VAR _t = FILTER ( ADDCOLUMNS ( VALUES ( Product[Category] ), "@v", [Written Sales Modified] ), NOT ISBLANK ( [@v] ) )
+			VAR _top = TOPN ( 1, _t, [@v], DESC )
+			RETURN
+			    MAXX ( _top, Product[Category] )
+		displayFolder: 8. Hourly & Labels
+		lineageTag: 970ae2f1-009d-5b0d-a933-06a7b42074cd
+
+	/// Days in the selected period (up to the as-at date).
+	measure 'Number of Days' = COUNTROWS ( VALUES ( 'Date'[Date Key] ) )
+		formatString: #,0
+		displayFolder: 8. Hourly & Labels
+		lineageTag: 0ab9525c-c5d3-565e-b967-d6e644c57925
+
+	/// First and last date of the selected period.
+	measure 'Date Range' = FORMAT ( MIN ( 'Date'[Date Key] ), "dd/mm/yy" ) & " - " & FORMAT ( MAX ( 'Date'[Date Key] ), "dd/mm/yy" )
+		displayFolder: 8. Hourly & Labels
+		lineageTag: 06b491c5-7a64-51d8-8ff0-5b2a816b2452
+
+	/// Selected period as a label.
+	measure 'Selected Period' =
+			VAR _d = COUNTROWS ( VALUES ( 'Date'[Date Key] ) )
+			RETURN
+			    IF ( _d = 1, FORMAT ( MAX ( 'Date'[Date Key] ), "ddd dd mmm yyyy" ), FORMAT ( MIN ( 'Date'[Date Key] ), "dd mmm" ) & " - " & FORMAT ( MAX ( 'Date'[Date Key] ), "dd mmm yyyy" ) )
+		displayFolder: 8. Hourly & Labels
+		lineageTag: f8c3b3aa-f3ba-571f-927b-2ef6cd673e99
+
+	/// Same as Selected Period.
+	measure 'Selected Date' = [Selected Period]
+		displayFolder: 8. Hourly & Labels
+		lineageTag: 1b3a26d2-6dbf-5d91-b4e8-a5b5a9c22f19
+
+	column Column
+		isHidden
+		formatString: 0
+		lineageTag: 19da04ae-a1b1-5adf-b5a6-3bcf4fb2d77a
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+	partition _Measures = calculated
+		mode: import
+		source = Row ( "Column", BLANK () )
+
+	annotation PBI_Id = 2cb6ac794ffc58eaaa5d5bbbda78c42f

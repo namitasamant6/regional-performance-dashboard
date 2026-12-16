@@ -1,0 +1,57 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmarksMetadata/1.0.0/schema.json",
+  "items": [
+    {
+      "name": "54ebcf6c2aa90b41d219",
+      "displayName": "Sales Trend Graph",
+      "children": [
+        "93471dae393a021cab5e",
+        "61dce0f912c45602adcb",
+        "ce5dcb41693947efbee6",
+        "5b0af4047ac9e50a55da"
+      ]
+    },
+    {
+      "name": "e4c82b998ccbb0629686",
+      "displayName": "Metrics",
+      "children": [
+        "954445e163ef46e562e6",
+        "8cb9b2b01c2ac65a2278"
+      ]
+    },
+    {
+      "name": "b6539035b0165a8c565d",
+      "displayName": "Category",
+      "children": [
+        "93304d19e75d153601c3",
+        "782fea7edf6ab5aa0ec8"
+      ]
+    },
+    {
+      "name": "3393825c64078d04ea2a",
+      "displayName": "Store GP by m\u00b2",
+      "children": [
+        "d2e119a26642ebaccc04",
+        "da6a5a12abc3000d1e76"
+      ]
+    },
+    {
+      "name": "e5c8c6cf846009c50233",
+      "displayName": "BAR",
+      "children": [
+        "0897d59b349387e40eda",
+        "b36c9fa0a60578ecdb70",
+        "879cac0d500130b3b973"
+      ]
+    },
+    {
+      "name": "280b076a7dc86b72da70",
+      "displayName": "tbl",
+      "children": [
+        "c26d755c99baa8a3b9c2",
+        "1e28110ad390db660605",
+        "a9f59b7893ad708ac519"
+      ]
+    }
+  ]
+}

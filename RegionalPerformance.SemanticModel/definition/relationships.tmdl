@@ -1,0 +1,64 @@
+relationship r_sales_orderdate
+	fromColumn: Sales.'Order Date'
+	toColumn: Date.'Date Key'
+
+relationship r_sales_delivereddate
+	isActive: false
+	fromColumn: Sales.'Delivered Date'
+	toColumn: Date.'Date Key'
+
+relationship r_sales_hour
+	fromColumn: Sales.'Hour Key'
+	toColumn: Hour.'Hour Key'
+
+relationship r_sales_store
+	fromColumn: Sales.'Store Key'
+	toColumn: Store.'Store Key'
+
+relationship r_sales_product
+	fromColumn: Sales.'Product Key'
+	toColumn: Product.'Product Key'
+
+relationship r_sales_channel
+	fromColumn: Sales.'Channel Key'
+	toColumn: Channel.'Channel Key'
+
+relationship r_sales_reason
+	fromColumn: Sales.'Discount Reason Key'
+	toColumn: 'Discount Reason'.'Discount Reason Key'
+
+relationship r_traffic_date
+	fromColumn: Traffic.'Date Key'
+	toColumn: Date.'Date Key'
+
+relationship r_traffic_store
+	fromColumn: Traffic.'Store Key'
+	toColumn: Store.'Store Key'
+
+relationship r_traffic_hour
+	fromColumn: Traffic.'Hour Key'
+	toColumn: Hour.'Hour Key'
+
+relationship r_budget_date
+	fromColumn: Budget.'Date Key'
+	toColumn: Date.'Date Key'
+
+relationship r_budget_store
+	fromColumn: Budget.'Store Key'
+	toColumn: Store.'Store Key'
+
+relationship r_budget_channel
+	fromColumn: Budget.'Channel Key'
+	toColumn: Channel.'Channel Key'
+
+relationship r_inv_date
+	fromColumn: 'Inventory Snapshot'.'Snapshot Date'
+	toColumn: Date.'Date Key'
+
+relationship r_inv_store
+	fromColumn: 'Inventory Snapshot'.'Store Key'
+	toColumn: Store.'Store Key'
+
+relationship r_inv_product
+	fromColumn: 'Inventory Snapshot'.'Product Key'
+	toColumn: Product.'Product Key'
