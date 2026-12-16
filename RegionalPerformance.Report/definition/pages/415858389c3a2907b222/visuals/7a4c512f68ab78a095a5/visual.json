@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "7a4c512f68ab78a095a5",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 2000,
+    "height": 83.75,
+    "width": 722.5,
+    "tabOrder": 0
+  },
+  "visualGroup": {
+    "displayName": "Banner",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "f2c11861123e16b93c01"
+}

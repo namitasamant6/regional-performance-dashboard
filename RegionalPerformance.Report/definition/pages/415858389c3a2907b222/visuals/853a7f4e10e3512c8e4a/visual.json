@@ -1,0 +1,35 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
+  "name": "853a7f4e10e3512c8e4a",
+  "position": {
+    "x": 56.90721649484536,
+    "y": 4.329896907216495,
+    "z": 10000,
+    "height": 71.1340206185567,
+    "width": 66.18556701030927,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "image",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "imageUrl": {
+              "expr": {
+                "ResourcePackageItem": {
+                  "PackageName": "RegisteredResources",
+                  "PackageType": 1,
+                  "ItemName": "icon_northwind.png"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "parentGroupName": "7a4c512f68ab78a095a5",
+  "howCreated": "InsertVisualButton"
+}
